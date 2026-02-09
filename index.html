@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大王的基地 | Pixel Bento Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'pixel': ['"Press Start 2P"', 'cursive'],
+                        'dot': ['"DotGothic16"', 'sans-serif'],
+                    },
+                    colors: {
+                        'dusty-pink': '#fdf2f8',
+                        'soft-white': '#ffffff',
+                        'muted-rose': '#ec4899',
+                        'rose-gray': '#475569',
+                        'dark-navy': '#0f172a',
+                        'dark-slate': '#1e293b',
+                        'neon-blue': '#38bdf8',
+                        'neon-cyan': '#22d3ee',
+                    },
+                    keyframes: {
+                        'shiver-once': {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(-2deg)' },
+                            '75%': { transform: 'rotate(2deg)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    },
+                    animation: {
+                        'shiver': 'shiver-once 0.3s ease-in-out',
+                        'marquee': 'marquee 15s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="transition-colors duration-500 ease-in-out bg-dusty-pink text-rose-gray dark:bg-dark-navy dark:text-neon-cyan font-dot min-h-screen p-4 md:p-8 flex justify-center items-center relative">
+
+    <button id="themeToggle" onclick="toggleTheme()" 
+            class="theme-toggle fixed top-4 right-4 z-50 w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-soft-white dark:bg-dark-slate border-4 border-muted-rose/30 dark:border-neon-blue/30 flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:shadow-xl shadow-lg group">
+        <svg class="w-8 h-8 md:w-10 md:h-10 text-rose-gray dark:text-yellow-400" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <mask id="moon-mask">
+                <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                <circle cx="12" cy="4" r="9" fill="black" class="dark:translate-y-0 transition-transform duration-500" />
+            </mask>
+            <circle cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)" />
+            <g class="sun-beams stroke-current">
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </g>
+        </svg>
+    </button>
+
+    <main class="w-full max-w-7xl mx-auto pt-16 md:pt-0">
+        <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6 auto-rows-auto md:auto-rows-[200px]">
+
+            <div class="md:col-span-2 lg:col-span-3 md:row-span-2 rounded-3xl border-4 p-6 md:p-8 flex flex-col justify-center relative overflow-hidden group transition-all duration-300 hover:scale-[1.01] hover:animate-shiver hover:shadow-xl bg-soft-white border-muted-rose/20 dark:bg-dark-slate dark:border-neon-blue/20">
+                <div class="z-10">
+                    <div class="text-6xl md:text-7xl mb-4 animate-bounce">👑</div>
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4 font-pixel tracking-tighter text-rose-gray dark:text-neon-cyan glow-text">大王的<br>基地</h1>
+                    <p class="text-sm md:text-base leading-relaxed opacity-80 mb-6">歡迎來到我的數位王國！<br>這裡是創意實驗室、遊戲收藏庫、<br>以及靈感筆記本的交會之地。</p>
+                    <div class="flex flex-wrap gap-2">
+                         <span class="px-3 py-1 text-xs font-pixel rounded-lg border bg-muted-rose/10 border-muted-rose/30 text-muted-rose dark:bg-neon-blue/10 dark:border-neon-blue/30 dark:text-neon-blue">Level 60</span>
+                         <span class="px-3 py-1 text-xs font-pixel rounded-lg border bg-muted-rose/10 border-muted-rose/30 text-muted-rose dark:bg-neon-blue/10 dark:border-neon-blue/30 dark:text-neon-blue">Pixel Artist</span>
+                    </div>
+                </div>
+                <div class="absolute -bottom-4 -right-4 text-9xl opacity-5 rotate-12 group-hover:rotate-0 transition-transform">👾</div>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-2 md:row-span-2 rounded-3xl border-4 p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:scale-[1.01] hover:animate-shiver hover:shadow-xl bg-soft-white border-muted-rose/20 dark:bg-dark-slate dark:border-neon-cyan/20">
+                <h2 class="text-xl font-bold mb-4 font-pixel flex items-center gap-2 text-muted-rose dark:text-neon-cyan"><span>📝</span> Prompt 實驗室</h2>
+                <div class="mb-4 bg-gray-100 dark:bg-black/30 rounded-lg p-2 overflow-hidden">
+                    <div class="animate-marquee whitespace-nowrap text-xs font-pixel opacity-70">🚀 AI Prompt Engineering × Creative Coding × Pixel Art 🎨</div>
+                </div>
+                <ul class="space-y-3 overflow-y-auto no-scrollbar flex-1">
+                     <li onclick="handleItemClick('prompt-notes')" class="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors bg-gray-50 dark:bg-black/20 hover:bg-muted-rose/10 dark:hover:bg-neon-blue/20 border-l-4 border-transparent hover:border-muted-rose dark:hover:border-neon-cyan">
+                        <span class="text-xl">🎯</span>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold">Prompt 工程筆記</span>
+                            <span class="text-xs opacity-60">收藏各種好用的指令</span>
+                        </div>
+                     </li>
+                </ul>
+            </div>
+
+            <div onclick="handleCardClick('tools')" class="md:col-span-2 lg:col-span-1 md:row-span-1 rounded-3xl border-4 p-6 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-xl bg-soft-white border-muted-rose/20 dark:bg-dark-slate dark:border-neon-blue/20">
+                <span class="text-4xl mb-2 animate-bounce">🛠️</span>
+                <h3 class="font-pixel text-sm text-muted-rose dark:text-neon-cyan">工具箱</h3>
+            </div>
+
+            <div onclick="handleCardClick('travel')" class="md:col-span-2 lg:col-span-1 md:row-span-1 rounded-3xl border-4 p-6 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-xl bg-soft-white border-muted-rose/20 dark:bg-dark-slate dark:border-neon-blue/20">
+                <span class="text-4xl mb-2 animate-bounce" style="animation-delay: 0.2s">✈️</span>
+                <h3 class="font-pixel text-sm text-muted-rose dark:text-neon-cyan">旅遊地圖</h3>
+            </div>
+
+            <div class="md:col-span-4 lg:col-span-6 md:row-span-1 rounded-3xl border-4 p-6 flex items-center justify-between overflow-hidden transition-all duration-300 hover:scale-[1.01] hover:shadow-xl bg-soft-white border-muted-rose/20 dark:bg-dark-slate dark:border-neon-blue/20">
+                <div class="flex items-center gap-4 z-10">
+                    <h2 class="text-xl font-bold font-pixel flex items-center gap-2 text-muted-rose dark:text-neon-cyan"><span class="text-2xl">🎮</span> 遊戲收藏</h2>
+                    <div class="hidden md:flex gap-2">
+                        <span class="px-2 py-1 bg-gray-100 dark:bg-black/30 rounded text-xs font-pixel">POE 2</span>
+                        <span class="px-2 py-1 bg-gray-100 dark:bg-black/30 rounded text-xs font-pixel">Pokemon</span>
+                    </div>
+                </div>
+                <div class="flex gap-4 overflow-x-auto no-scrollbar pl-4">
+                     <div class="w-12 h-12 flex items-center justify-center bg-gray-50 dark:bg-black/20 rounded-lg text-2xl hover:scale-110 transition cursor-pointer">🌊</div>
+                     <div class="w-12 h-12 flex items-center justify-center bg-gray-50 dark:bg-black/20 rounded-lg text-2xl hover:scale-110 transition cursor-pointer">⚡</div>
+                     <div class="w-12 h-12 flex items-center justify-center bg-gray-50 dark:bg-black/20 rounded-lg text-2xl hover:scale-110 transition cursor-pointer">🏆</div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-8 text-center text-xs opacity-50 font-pixel">
+            © 2026 KING'S BASE. POWERED BY PIXEL.
+        </footer>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

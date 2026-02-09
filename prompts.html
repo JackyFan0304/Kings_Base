@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt 筆記庫 | Kings Base</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script>
+        // 必須重複一次 Tailwind 設定以確保顏色一致
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 'pixel': ['"Press Start 2P"', 'cursive'], 'dot': ['"DotGothic16"', 'sans-serif'] },
+                    colors: {
+                        'dusty-pink': '#fdf2f8', 'soft-white': '#ffffff', 'muted-rose': '#ec4899', 'rose-gray': '#475569',
+                        'dark-navy': '#0f172a', 'dark-slate': '#1e293b', 'neon-blue': '#38bdf8', 'neon-cyan': '#22d3ee',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="transition-colors duration-500 ease-in-out bg-dusty-pink text-rose-gray dark:bg-dark-navy dark:text-neon-cyan font-dot min-h-screen flex flex-col relative">
+
+    <button onclick="toggleTheme()" class="theme-toggle fixed top-4 right-4 z-50 w-12 h-12 rounded-xl bg-soft-white dark:bg-dark-slate border-2 border-muted-rose/30 dark:border-neon-blue/30 flex items-center justify-center cursor-pointer shadow-lg">
+        <svg class="w-6 h-6 text-rose-gray dark:text-yellow-400" aria-hidden="true" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <mask id="moon-mask"><rect x="0" y="0" width="100%" height="100%" fill="white"/><circle cx="12" cy="4" r="9" fill="black" class="dark:translate-y-0 transition-transform duration-500"/></mask>
+            <circle cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/>
+            <g class="sun-beams stroke-current"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g>
+        </svg>
+    </button>
+
+    <header class="p-4 md:p-6 border-b-4 border-muted-rose/10 dark:border-neon-blue/10 bg-soft-white dark:bg-dark-slate/50 backdrop-blur-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="px-3 py-2 rounded-lg bg-gray-100 dark:bg-black/20 hover:bg-gray-200 dark:hover:bg-neon-blue/20 transition text-xs font-pixel">← BACK</a>
+                <h1 class="text-xl md:text-2xl font-bold font-pixel flex items-center gap-2">
+                    <span class="text-2xl">📝</span> Prompt 筆記庫
+                </h1>
+            </div>
+            
+            <div class="relative w-full md:w-96">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+                <input type="text" id="search-input" placeholder="搜尋 Prompt..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-gray-50 dark:bg-dark-navy border-2 border-transparent focus:border-muted-rose dark:focus:border-neon-cyan outline-none transition font-pixel text-xs">
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 max-w-7xl mx-auto w-full p-4 md:p-6 flex flex-col md:flex-row gap-6">
+        
+        <aside class="w-full md:w-48 flex-shrink-0">
+            <div class="sticky top-28 space-y-2">
+                <button data-category="ALL" class="category-tab w-full text-left px-4 py-3 rounded-xl font-pixel text-xs transition-all bg-muted-rose text-white dark:bg-neon-blue dark:text-dark-navy shadow-md">
+                    ALL 全部
+                </button>
+                <button data-category="CODE" class="category-tab w-full text-left px-4 py-3 rounded-xl font-pixel text-xs transition-all hover:bg-gray-200 dark:hover:bg-dark-slate border-2 border-transparent">
+                    💻 CODE 開發
+                </button>
+                <button data-category="WORK" class="category-tab w-full text-left px-4 py-3 rounded-xl font-pixel text-xs transition-all hover:bg-gray-200 dark:hover:bg-dark-slate border-2 border-transparent">
+                    🚀 WORK 生產力
+                </button>
+                <button data-category="LEARN" class="category-tab w-full text-left px-4 py-3 rounded-xl font-pixel text-xs transition-all hover:bg-gray-200 dark:hover:bg-dark-slate border-2 border-transparent">
+                    🧠 LEARN 學習
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1">
+            <div id="prompts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                </div>
+        </main>
+    </div>
+    <div id="copy-toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-gray-800 text-white dark:bg-soft-white dark:text-dark-navy px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 border border-gray-700 dark:border-gray-200">
+            <span class="text-green-400 dark:text-green-600 text-xl">✅</span>
+            <span class="font-pixel text-xs md:text-sm">Prompt 已複製到剪貼簿！</span>
+        </div>
+    </div>
+
+    <div id="prompt-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-black/60 modal-backdrop transition-opacity" onclick="closeModal()"></div>
+        
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl px-4">
+            <div class="bg-soft-white dark:bg-dark-slate rounded-2xl shadow-2xl border-4 border-muted-rose dark:border-neon-cyan overflow-hidden transform transition-all max-h-[85vh] flex flex-col">
+                
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex justify-between items-start bg-gray-50 dark:bg-black/20">
+                    <div>
+                        <div id="modal-tags" class="flex gap-2 mb-2"></div>
+                        <h3 id="modal-title" class="text-xl md:text-2xl font-bold font-pixel text-rose-gray dark:text-neon-cyan"></h3>
+                    </div>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-red-500 transition p-1">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+
+                <div class="p-6 overflow-y-auto no-scrollbar">
+                    <div class="bg-gray-100 dark:bg-dark-navy p-4 rounded-xl relative group">
+                        <pre id="modal-content" class="font-mono text-sm md:text-base text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed"></pre>
+                        
+                        <button id="modal-copy-btn" class="absolute top-4 right-4 p-2 bg-white dark:bg-dark-slate rounded-lg shadow hover:scale-110 transition opacity-0 group-hover:opacity-100" title="複製內容">
+                            <span class="text-xl">📋</span>
+                        </button>
+                    </div>
+                    <p id="modal-usage" class="mt-4 text-sm text-muted-rose dark:text-neon-cyan font-pixel opacity-80"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="data/categories/code.js"></script>
+    <script src="data/categories/work.js"></script>
+    <script src="data/categories/learn.js"></script>
+
+    <script src="data/prompts.js"></script>
+
+    <script src="js/prompt-app.js"></script>
+	
+	<script src="js/theme.js"></script>
+</body>
+</html>

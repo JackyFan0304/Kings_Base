@@ -1,0 +1,64 @@
+/* 隱藏預設捲軸，改用自定義樣式 (可選) */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 日月切換動畫樣式 */
+.theme-toggle svg {
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dark .theme-toggle svg {
+    transform: rotate(180deg);
+}
+.dark .theme-toggle .sun-beams {
+    opacity: 0;
+    transform: scale(0.5);
+}
+.theme-toggle .sun-beams {
+    transition: all 0.5s;
+    transform-origin: center;
+}
+
+/* 文字發光特效 */
+.glow-text {
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+.dark .glow-text {
+    text-shadow: 0 0 15px rgba(34, 211, 238, 0.8);
+}
+
+/* 卡片浮動與故障特效 (Hover) */
+.card-hover {
+    transition: all 0.3s ease;
+}
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* 新增：Toast 通知的淡入淡出動畫 */
+.toast-enter {
+    animation: toast-in 0.3s ease-out forwards;
+}
+.toast-exit {
+    animation: toast-out 0.3s ease-in forwards;
+}
+
+@keyframes toast-in {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toast-out {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(100%); opacity: 0; }
+}
+
+/* 新增：Modal 背景模糊效果 */
+.modal-backdrop {
+    backdrop-filter: blur(4px);
+}
