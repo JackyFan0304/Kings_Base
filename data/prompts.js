@@ -8,7 +8,8 @@
 const promptData = [
     ...prompts_CODE,
     ...prompts_WORK,
-    ...prompts_LEARN
+    ...prompts_LEARN,
+	...prompts_TRAVEL
 ];
 
 console.log(`✅ 成功載入 ${promptData.length} 則 Prompt 資料`);
